@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CREA, VIRALIZA y MONETIZA · Ceci Cerrone & Helenn Morales</title>
+<meta name="description" content="El método orgánico para convertir tu Instagram en tu mayor fuente de ingresos en 5 semanas. Con Ceci Cerrone y Helenn Morales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0C;
+    --charcoal:#141416;
+    --charcoal-2:#1C1C1F;
+    --charcoal-3:#232327;
+    --gold:#C9A24A;
+    --gold-bright:#E4C878;
+    --gold-deep:#9E7C2E;
+    --white:#F7F5F1;
+    --muted:#A9A6A0;
+    --line:rgba(201,162,74,.22);
+    --red:#C4453B;
+    --green:#5BA66B;
+    --maxw:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.1}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- BAR SUPERIOR ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:100;
+    background:linear-gradient(90deg,#0d0d0e,#181613);
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    flex-wrap:wrap;padding:9px 20px;text-align:center;
+  }
+  .topbar .flame{color:var(--gold-bright)}
+  .topbar .price-now{color:var(--gold-bright);font-weight:800}
+  .topbar .price-old{color:var(--muted);text-decoration:line-through;font-size:12.5px}
+  .countdown{display:inline-flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums;font-weight:700}
+  .cd-box{background:var(--charcoal-3);border:1px solid var(--line);border-radius:6px;padding:3px 8px;min-width:34px;color:var(--gold-bright)}
+  .topbar-cta{
+    background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+    color:#1a1407;font-weight:700;padding:7px 16px;border-radius:999px;font-size:13px;white-space:nowrap;
+  }
+
+  /* ---------- BOTONES ---------- */
+  .btn-gold{
+    display:inline-block;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--gold-deep),var(--gold),var(--gold-bright));
+    color:#1a1407;font-weight:800;font-size:17px;letter-spacing:.2px;
+    padding:18px 40px;border-radius:999px;border:none;cursor:pointer;
+    box-shadow:0 10px 34px rgba(201,162,74,.32),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .2s ease,box-shadow .2s ease;
+    text-align:center;
+  }
+  .btn-gold::after{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);animation:sheen 3.6s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,60%{left:-120%}80%,100%{left:160%}}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(201,162,74,.45)}
+  .btn-usd{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:transparent;border:1px solid var(--line);color:var(--gold-bright);
+    padding:12px 26px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;
+    transition:border-color .2s,background .2s;
+  }
+  .btn-usd:hover{border-color:var(--gold);background:rgba(201,162,74,.08)}
+  .cta-note{color:var(--muted);font-size:13px;margin-top:12px}
+
+  .eyebrow{
+    display:inline-block;font-family:'Inter';font-weight:600;font-size:12px;
+    letter-spacing:3px;text-transform:uppercase;color:var(--gold-bright);
+    padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:22px;
+  }
+  section{padding:88px 0;position:relative}
+  .section-tint{background:linear-gradient(180deg,var(--ink),var(--charcoal))}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="flame">🔥</span>
+    <span>Solo <b>15 cupos</b> al precio de lanzamiento: <span class="price-now">$297.000</span></span>
+    <span class="price-old">· Después $397.000 ·</span>
+    <span class="countdown" id="cd">
+      <span class="cd-box" id="cd-h">02</span>:
+      <span class="cd-box" id="cd-m">51</span>:
+      <span class="cd-box" id="cd-s">45</span>
+    </span>
+    <a href="#precio" class="topbar-cta">Entrar al precio early bird →</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+<div class="wrap hero-grid">
+  <div class="hero-copy">
+    <span class="hero-brand">Ceci Cerrone &nbsp;·&nbsp; Helenn Morales</span>
+    <p class="hero-kicker">Programa Intensivo · 5 Semanas · 3ª Edición</p>
+    <h1 class="hero-title">CREA, VIRALIZA<br>y MONETIZA</h1>
+    <p class="hero-sub">
+      Pasé de <b>4.092 a 145 mil</b> seguidores en 60 días.
+      Sin gastar un peso en publicidad.
+    </p>
+    <p class="hero-lead">Ahora te vamos a mostrar, paso a paso, exactamente cómo lo hicimos.</p>
+
+    <!-- Bloque Helenn: promesa + checklist -->
+    <div class="promise">
+      <p class="promise-head">Tú y cualquier mujer también lo pueden lograr</p>
+      <ul class="promise-list">
+        <li>Sin gastar un peso en publicidad</li>
+        <li>Sin ser experta en tecnología</li>
+        <li>Sin conocimiento previo</li>
+        <li>Sin saber hablar frente a la cámara</li>
+        <li>En menos de 2 horas al día</li>
+        <li>Con más de 40 años</li>
+      </ul>
+    </div>
+
+    <a href="#precio" class="btn-gold">Quiero mi cupo por $297.000 ARS →</a>
+    <div><button class="btn-usd" onclick="location.href='#precio'">Pagar con <b>297 USD</b> · pago internacional</button></div>
+    <p class="cta-note">Solo los primeros 15 cupos al precio de lanzamiento de $297.000. Después sube a $397.000 — sin excepciones.</p>
+  </div>
+
+  <aside class="hero-card">
+    <div class="hero-photo" id="ceci-hero-photo">
+      <span>Foto Ceci Cerrone<br><small>(reemplazar base64)</small></span>
+    </div>
+    <div class="hero-badge">✓ Las 2 ediciones anteriores se agotaron</div>
+    <div class="hero-stats">
+      <div><b>145 mil</b><span>nuevos seguidores</span></div>
+      <div><b>60 días</b><span>estrategia orgánica</span></div>
+      <div><b>2,9M</b><span>visualizaciones</span></div>
+      <div><b>+1000%</b><span>crecimiento en alcance</span></div>
+    </div>
+    <p class="hero-date">Arranca el <b>23 de julio</b> · Inscripción hasta agotar cupos</p>
+  </aside>
+</div>
+</header>
+
+<style>
+.hero{padding:56px 0 92px;background:radial-gradient(1200px 600px at 78% -5%,rgba(201,162,74,.14),transparent 60%),var(--ink);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M0 30h60M30 0v60' stroke='%23C9A24A' stroke-opacity='.04'/%3E%3C/svg%3E");pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.hero-brand{display:block;font-family:'Playfair Display';font-style:italic;font-size:15px;letter-spacing:2px;color:var(--gold-bright);margin-bottom:18px}
+.hero-kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px}
+.hero-title{font-size:clamp(44px,6.4vw,78px);font-weight:800;letter-spacing:-1px;margin-bottom:20px}
+.hero-title{background:linear-gradient(180deg,var(--white),#d8d2c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:20px;font-weight:500;color:var(--white);margin-bottom:8px}
+.hero-sub b{color:var(--gold-bright)}
+.hero-lead{font-size:15px;color:var(--muted);margin-bottom:26px}
+.promise{background:linear-gradient(160deg,var(--charcoal-2),var(--charcoal));border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:28px}
+.promise-head{font-family:'Playfair Display';font-weight:700;font-size:18px;color:var(--gold-bright);margin-bottom:14px}
+.promise-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+.promise-list li{position:relative;padding-left:26px;font-size:14.5px;color:var(--white)}
+.promise-list li::before{content:"☑";position:absolute;left:0;color:var(--gold);font-size:15px}
+.hero-card{background:linear-gradient(165deg,var(--charcoal-2),var(--charcoal));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hero-photo{aspect-ratio:4/4.4;border-radius:14px;background:linear-gradient(135deg,var(--charcoal-3),#2a2a2e);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-badge{margin-top:16px;background:rgba(91,166,107,.12);border:1px solid rgba(91,166,107,.35);color:#8fd39f;font-size:13px;font-weight:600;text-align:center;padding:9px;border-radius:10px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.hero-stats>div{background:var(--charcoal-3);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.hero-stats b{display:block;font-family:'Playfair Display';font-size:26px;color:var(--gold-bright)}
+.hero-stats span{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+.hero-date{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
+.hero-date b{color:var(--white)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.promise-list{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ BARRA DE MÉTRICAS ============ -->
+<section class="metrics section-tint" style="padding:52px 0">
+<div class="wrap">
+  <div class="metrics-grid">
+    <div><b>145 mil</b><span>seguidores nuevos en 60 días</span></div>
+    <div><b>2,9M</b><span>visualizaciones orgánicas</span></div>
+    <div><b>3M</b><span>cuentas alcanzadas</span></div>
+    <div><b>+1000%</b><span>crecimiento en alcance</span></div>
+    <div><b>91,7%</b><span>vistas fuera de seguidores</span></div>
+  </div>
+</div>
+</section>
+<style>
+.metrics-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center}
+.metrics-grid>div{padding:8px}
+.metrics-grid b{display:block;font-family:'Playfair Display';font-size:34px;color:var(--gold-bright);font-weight:800}
+.metrics-grid span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.metrics-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+<!-- ============ ¿TE IDENTIFICÁS? ============ -->
+<section id="dolor">
+<div class="wrap">
+  <span class="eyebrow">¿Te identificás?</span>
+  <h2 class="sec-title">Publicás sin parar y tu cuenta<br>no crece ni vende.</h2>
+  <p class="sec-lead">Seamos honestas. Si alguna de estas situaciones te suena familiar, este programa es exactamente para vos.</p>
+  <div class="pain-grid">
+    <div class="pain"><span>😤</span><p>Pasás horas creando contenido y tu cuenta no crece como esperás.</p></div>
+    <div class="pain"><span>😩</span><p>Seguís consejos gratis de gurús pero no ves resultados reales en tu negocio.</p></div>
+    <div class="pain"><span>🤯</span><p>Probás formatos distintos pero no conectás con tu audiencia de la manera correcta.</p></div>
+    <div class="pain"><span>⏰</span><p>Improvisás el contenido cada día sin un plan real que te sostenga en el tiempo.</p></div>
+    <div class="pain"><span>💸</span><p>Ya invertiste en cursos y herramientas pero las ventas siguen sin llegar.</p></div>
+    <div class="pain"><span>🤖</span><p>Sentís que la IA te deja atrás y no sabés cómo usarla para tu negocio.</p></div>
+  </div>
+</div>
+</section>
+<style>
+.sec-title{font-size:clamp(30px,4.2vw,46px);font-weight:800;margin-bottom:16px}
+.sec-lead{font-size:16px;color:var(--muted);max-width:640px;margin-bottom:44px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .2s,border-color .2s}
+.pain:hover{transform:translateY(-3px);border-color:var(--gold)}
+.pain span{font-size:30px;display:block;margin-bottom:12px}
+.pain p{font-size:14.5px;color:var(--white)}
+@media(max-width:760px){.pain-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ LA PRUEBA REAL ============ -->
+<section class="proof section-tint" id="prueba">
+<div class="wrap proof-grid">
+  <div>
+    <span class="eyebrow">La prueba real</span>
+    <h2 class="sec-title">De 4.092 a 145 mil seguidores.<br>En 60 días. Sin publicidad.</h2>
+    <p class="proof-quote">"Publicaba 3 reels a la semana durante meses… y no pasaba nada."</p>
+    <p class="proof-p">Hace poco más de un año tomé una decisión que lo cambió todo: dejar mi carrera para dedicarme a acompañar a personas en su transformación personal y profesional.</p>
+    <p class="proof-p">Cuando empecé a aplicar la estrategia correcta, los resultados fueron imposibles de ignorar. En 60 días pasé de 4.092 a <b>145 mil seguidores reales</b>, con 2,9 millones de visualizaciones — sin invertir un peso en publicidad.</p>
+    <p class="proof-p">Ese mismo sistema — potenciado con inteligencia artificial — es lo que te enseñamos en CREA, VIRALIZA y MONETIZA.</p>
+  </div>
+  <div class="proof-visual">
+    <div class="ba-card ba-before"><span class="ba-tag">✕ Antes</span><b>4.092</b><small>seguidores</small></div>
+    <div class="ba-arrow">↓</div>
+    <div class="ba-card ba-after"><span class="ba-tag">✓ Después</span><b>145 mil</b><small>seguidores · 2,9M visualizaciones</small></div>
+    <p class="ba-foot">📊 3 millones de cuentas alcanzadas · +1000% de crecimiento</p>
+  </div>
+</div>
+</section>
+<style>
+.proof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.proof-quote{font-family:'Playfair Display';font-style:italic;font-size:20px;color:var(--gold-bright);margin:8px 0 22px;line-height:1.4}
+.proof-p{font-size:15px;color:var(--muted);margin-bottom:16px}
+.proof-p b{color:var(--white)}
+.proof-visual{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ba-card{width:100%;border-radius:16px;padding:26px;text-align:center;border:1px solid var(--line)}
+.ba-before{background:var(--charcoal-2);opacity:.75}
+.ba-after{background:linear-gradient(160deg,rgba(201,162,74,.16),var(--charcoal-2));border-color:var(--gold)}
+.ba-tag{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.ba-card b{display:block;font-family:'Playfair Display';font-size:44px;color:var(--white);margin:6px 0 2px}
+.ba-after b{color:var(--gold-bright)}
+.ba-card small{color:var(--muted);font-size:13px}
+.ba-arrow{color:var(--gold);font-size:26px}
+.ba-foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+@media(max-width:760px){.proof-grid{grid-template-columns:1fr;gap:32px}}
+</style>
+
+<!-- ============ PROGRAMA 5 SEMANAS ============ -->
+<section id="programa">
+<div class="wrap">
+  <span class="eyebrow">CREA, VIRALIZA y MONETIZA</span>
+  <h2 class="sec-title">5 semanas para convertir tus redes<br>en una máquina de ventas.</h2>
+  <p class="sec-lead">Cada semana tiene un objetivo claro, entregables concretos y acompañamiento en tiempo real.</p>
+  <div class="weeks">
+    <div class="week"><span class="week-n">Semana 01</span><h3>Estrategia & Posicionamiento</h3><p>Definí tu nicho rentable, propuesta de valor y el perfil que convierte.</p></div>
+    <div class="week"><span class="week-n">Semana 02</span><h3>Contenido Viral con IA</h3><p>Creá contenido de alto alcance con IA entrenada para tu voz y audiencia.</p></div>
+    <div class="week"><span class="week-n">Semana 03</span><h3>Plan 90 Días</h3><p>Salís con tu calendario editorial completo, plantillas y scripts listos.</p></div>
+    <div class="week"><span class="week-n">Semana 04</span><h3>Sistema de Ventas</h3><p>Convertí seguidores en compradores con eventos de conversión y funnels.</p></div>
+    <div class="week"><span class="week-n">Semana 05</span><h3>Práctica Presencial</h3><p>Clase intensiva presencial, práctica en vivo y lanzamiento de tu sistema.</p></div>
+  </div>
+</div>
+</section>
+<style>
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.week{background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:22px 18px;transition:transform .2s,border-color .2s}
+.week:hover{transform:translateY(-4px);border-color:var(--gold)}
+.week-n{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-bright);font-weight:700}
+.week h3{font-size:17px;margin:12px 0 8px;color:var(--white)}
+.week p{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.weeks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.weeks{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ TODO LO QUE INCLUYE (título doble) ============ -->
+<section class="section-tint" id="incluye">
+<div class="wrap">
+  <p style="text-align:center;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-bright);font-weight:600;margin-bottom:10px">Todo lo que incluye</p>
+  <h2 class="includes-title">CREA, VIRALIZA y MONETIZA</h2>
+  <div class="feat-grid">
+    <div class="feat"><span>🎥</span><h4>4 clases en vivo online</h4><p>Interacción directa con Ceci y Helenn. Preguntas en tiempo real.</p></div>
+    <div class="feat"><span>🤖</span><h4>IA aplicada a contenido</h4><p>IA que analiza tu perfil y crea contenido en tu voz.</p></div>
+    <div class="feat"><span>📅</span><h4>Plan de contenido 90 días</h4><p>Calendario editorial listo para ejecutar desde el día 1.</p></div>
+    <div class="feat"><span>💬</span><h4>Scripts de ventas probados</h4><p>Guiones para convertir conversaciones en ventas reales.</p></div>
+    <div class="feat"><span>📋</span><h4>Plantillas de contenido viral</h4><p>Formatos de alto alcance adaptados a tu nicho.</p></div>
+    <div class="feat"><span>🎯</span><h4>Guía de eventos de conversión</h4><p>Sistema para llenar cupos en horas con tu evento.</p></div>
+    <div class="feat"><span>🎬</span><h4>Práctica de creación en vivo</h4><p>Creación de contenido en vivo con acompañamiento directo.</p></div>
+    <div class="feat"><span>🤝</span><h4>Acompañamiento constante</h4><p>Soporte permanente durante todo el programa.</p></div>
+    <div class="feat"><span>🏛️</span><h4>Encuentro presencial</h4><p>1 clase intensiva presencial + networking real.</p></div>
+    <div class="feat"><span>👥</span><h4>Comunidad de por vida</h4><p>Acceso permanente a la comunidad privada de Creadores.</p></div>
+  </div>
+</div>
+</section>
+<style>
+.includes-title{text-align:center;font-size:clamp(40px,6vw,68px);font-weight:800;margin-bottom:46px;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .2s,border-color .2s}
+.feat:hover{transform:translateY(-3px);border-color:var(--gold)}
+.feat span{font-size:26px;display:block;margin-bottom:10px}
+.feat h4{font-size:15px;color:var(--white);margin-bottom:6px}
+.feat p{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feat-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ SHORTS DE TESTIMONIOS ============ -->
+<section id="shorts">
+<div class="wrap">
+  <span class="eyebrow">En video</span>
+  <h2 class="sec-title">Testimonios reales, en sus palabras.</h2>
+  <p class="sec-lead">Historias de quienes ya aplicaron el sistema. (Reemplazá cada bloque por tus shorts/reels.)</p>
+  <div class="shorts-grid">
+    <div class="short-card"><div class="short-ph">▶<br><small>Short testimonio 1</small></div></div>
+    <div class="short-card"><div class="short-ph">▶<br><small>Short testimonio 2</small></div></div>
+    <div class="short-card"><div class="short-ph">▶<br><small>Short testimonio 3</small></div></div>
+    <div class="short-card"><div class="short-ph">▶<br><small>Short testimonio 4</small></div></div>
+  </div>
+</div>
+</section>
+<style>
+.shorts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.short-card{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.short-ph{aspect-ratio:9/16;background:linear-gradient(160deg,var(--charcoal-3),var(--charcoal));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold-bright);font-size:24px;text-align:center}
+.short-ph small{color:var(--muted);font-size:12px}
+@media(max-width:760px){.shorts-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+<!-- ============ TESTIMONIOS TEXTO (letra ampliada) ============ -->
+<section class="section-tint" id="resultados">
+<div class="wrap">
+  <span class="eyebrow">Resultados reales</span>
+  <h2 class="sec-title">Lo que dicen quienes ya<br>aplicaron el sistema.</h2>
+  <div class="tst-grid">
+    <div class="tst">
+      <div class="stars">★★★★★</div>
+      <p class="tst-q">"Se abrieron puertas y ventanas en mi empresa. Me convertí en una figura de autoridad en mi sector y en tan solo una semana ya tenía 500 seguidores nuevos. No lo puedo creer."</p>
+      <p class="tst-name">Euge</p>
+      <p class="tst-role">Empresaria · Laboratorio de suplementos</p>
+      <p class="tst-tag">+500 seguidores en 1 semana · Figura de autoridad</p>
+    </div>
+    <div class="tst">
+      <div class="stars">★★★★★</div>
+      <p class="tst-q">"Gracias a Ceci me convertí en una referente real en mi sector. Crecí tanto en seguidores como en ventas concretas. El cambio fue total — en mi marca y en mi negocio."</p>
+      <p class="tst-name">Marcela</p>
+      <p class="tst-role">Empresaria · Asesoría en cortinería y deco</p>
+      <p class="tst-tag">Referente en su sector · Crecimiento en ventas</p>
+    </div>
+    <div class="tst">
+      <div class="stars">★★★★★</div>
+      <p class="tst-q">"Facturé USD 2.000 en menos de 10 días y dupliqué mis seguidores. Increíble lo que se puede lograr con la estrategia correcta."</p>
+      <p class="tst-name">Gaby</p>
+      <p class="tst-role">Empresaria · Distribuidora cosmética</p>
+      <p class="tst-tag">Evento 100% vendido · USD 2.000 en menos de 10 días</p>
+    </div>
+  </div>
+</div>
+</section>
+<style>
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tst{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:30px}
+.stars{color:var(--gold-bright);font-size:18px;letter-spacing:2px;margin-bottom:14px}
+.tst-q{font-size:17px;line-height:1.55;color:var(--white);margin-bottom:18px}
+.tst-name{font-family:'Playfair Display';font-size:19px;color:var(--gold-bright);font-weight:700}
+.tst-role{font-size:14px;color:var(--muted);margin-top:2px}
+.tst-tag{font-size:13px;color:var(--gold);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:860px){.tst-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ QUIÉNES SON CECI Y HELENN ============ -->
+<section id="confianza">
+<div class="wrap">
+  <span class="eyebrow">¿Quiénes son Ceci y Helenn?</span>
+  <h2 class="sec-title">Por qué podés confiar<br>en este sistema.</h2>
+
+  <div class="mentor">
+    <div class="mentor-photo" id="ceci-photo"><span>Foto Ceci<br><small>(base64)</small></span></div>
+    <div class="mentor-copy">
+      <h3 class="mentor-name">Ceci Cerrone</h3>
+      <p class="mentor-role">Speaker & Mentora en Negocios Digitales</p>
+      <p class="mentor-p">Si estás leyendo esto, probablemente estés en un momento donde sentís que algo tiene que cambiar. Tal vez tenés experiencia, conocimientos, una vida construida… pero también sentís que es momento de vivir más alineada con lo que realmente te importa.</p>
+      <p class="mentor-p">Yo también estuve en ese lugar. Hace poco más de un año decidí dejarlo todo para acompañar a personas en su transformación personal y profesional. Cuando empecé a compartir mi mensaje de forma auténtica, en 15 días pasé de 4 mil a más de 30 mil seguidores. Y en 60 días llegué a 145 mil, con casi 3 millones de visualizaciones orgánicas mensuales.</p>
+      <ul class="mentor-badges">
+        <li>145 mil seguidores orgánicos en 60 días</li>
+        <li>2,9 millones de visualizaciones en 60 días</li>
+        <li>3 millones de cuentas alcanzadas · +1000%</li>
+        <li>Formada con John Maxwell · Brian Tracy · Vilma Núñez</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mentor mentor-rev">
+    <div class="mentor-photo" id="helenn-photo"><span>Foto Helenn<br><small>(base64)</small></span></div>
+    <div class="mentor-copy">
+      <h3 class="mentor-name">Helenn Morales</h3>
+      <p class="mentor-role">Coach & Mentora · Co-host del programa</p>
+      <p class="mentor-p">Pasé de 4.092 a 135 mil seguidores en 60 días y de 1.5K USD a más de 6K USD en facturación. Sin gastar un dólar en publicidad, sin ser experta en tecnología, sin conocimiento previo, en menos de 2 horas al día, con más de 40 años y creyendo que no estaba lista.</p>
+      <p class="mentor-p">Hoy acompaño a mujeres a transformar su experiencia en un negocio digital rentable, con autoridad real. Porque no necesitamos empezar de cero — solo necesitamos claridad, estrategia y el siguiente paso.</p>
+      <ul class="mentor-badges">
+        <li>De 4.092 a 135 mil seguidores en 60 días</li>
+        <li>De 1.5K USD a +6K USD en facturación</li>
+        <li>Método aplicable con +40 años y sin experiencia previa</li>
+        <li>Especialista en IA aplicada a contenido y ventas</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+<style>
+.mentor{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;margin-bottom:44px}
+.mentor-rev{grid-template-columns:1.2fr .8fr}
+.mentor-rev .mentor-photo{order:2}
+.mentor-photo{aspect-ratio:4/4.6;border-radius:18px;background:linear-gradient(135deg,var(--charcoal-3),#2a2a2e);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;overflow:hidden}
+.mentor-photo img{width:100%;height:100%;object-fit:cover}
+.mentor-name{font-size:32px;color:var(--gold-bright);font-weight:800}
+.mentor-role{font-size:14px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.mentor-p{font-size:15px;color:var(--muted);margin-bottom:14px}
+.mentor-badges{list-style:none;margin-top:18px;display:grid;gap:8px}
+.mentor-badges li{position:relative;padding-left:24px;font-size:14px;color:var(--white)}
+.mentor-badges li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+@media(max-width:760px){.mentor,.mentor-rev{grid-template-columns:1fr;gap:22px}.mentor-rev .mentor-photo{order:0}}
+</style>
+
+<!-- ============ ¿ES PARA VOS? ============ -->
+<section class="section-tint" id="paravos">
+<div class="wrap">
+  <span class="eyebrow">¿Es para vos?</span>
+  <h2 class="sec-title">CREA, VIRALIZA y MONETIZA<br>sí es para vos si…</h2>
+  <div class="fit-grid">
+    <div class="fit fit-yes">
+      <h4>✓ Es para vos</h4>
+      <ul>
+        <li>Sos empresaria, emprendedora, coach, consultora o profesional que quiere vender online.</li>
+        <li>Tenés algo valioso para ofrecer pero no sabés cómo comunicarlo en redes.</li>
+        <li>Querés crecer orgánicamente sin depender de publicidad paga.</li>
+        <li>Estás dispuesta a aplicar el sistema durante las 5 semanas completas.</li>
+        <li>Querés usar la IA como ventaja competitiva real en tu negocio.</li>
+        <li>Buscás comunidad y acompañamiento genuino, no solo teoría.</li>
+      </ul>
+    </div>
+    <div class="fit fit-no">
+      <h4>✕ No es para vos si</h4>
+      <ul>
+        <li>Esperás resultados sin comprometerte con la implementación.</li>
+        <li>No podés dedicar 1 a 2 horas diarias durante 5 semanas.</li>
+        <li>Ya tenés un sistema de contenido y ventas que funciona perfectamente.</li>
+        <li>Solo buscás hacks virales sin construir una marca real y sostenible.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+<style>
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fit{border-radius:16px;padding:30px;border:1px solid var(--line)}
+.fit-yes{background:linear-gradient(160deg,rgba(91,166,107,.08),var(--charcoal-2));border-color:rgba(91,166,107,.3)}
+.fit-no{background:linear-gradient(160deg,rgba(196,69,59,.06),var(--charcoal-2));border-color:rgba(196,69,59,.25)}
+.fit h4{font-size:20px;margin-bottom:18px;font-family:'Playfair Display'}
+.fit-yes h4{color:#8fd39f}.fit-no h4{color:#e08880}
+.fit ul{list-style:none;display:grid;gap:12px}
+.fit li{font-size:14.5px;color:var(--white);padding-left:4px}
+@media(max-width:760px){.fit-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ DESGLOSE DE VALOR (stack vertical) ============ -->
+<section id="valor">
+<div class="wrap">
+  <span class="eyebrow">Lo que te llevás</span>
+  <h2 class="sec-title">Todo esto, en un solo programa.</h2>
+  <div class="stack">
+    <div class="stack-row"><span>4 clases en vivo online</span><span class="dots"></span><b><s>999 USD</s></b></div>
+    <div class="stack-row"><span>IA aplicada a contenido</span><span class="dots"></span><b><s>199 USD</s></b></div>
+    <div class="stack-row"><span>Plan de contenido 90 días</span><span class="dots"></span><b><s>149 USD</s></b></div>
+    <div class="stack-row"><span>Scripts de ventas probados</span><span class="dots"></span><b><s>129 USD</s></b></div>
+    <div class="stack-row"><span>Plantillas de contenido viral</span><span class="dots"></span><b><s>119 USD</s></b></div>
+    <div class="stack-row"><span>Guía de eventos de conversión</span><span class="dots"></span><b><s>99 USD</s></b></div>
+    <div class="stack-row"><span>Práctica de creación en vivo con acompañamiento</span><span class="dots"></span><b><s>89 USD</s></b></div>
+    <div class="stack-row"><span>Acompañamiento y soporte constante</span><span class="dots"></span><b><s>79 USD</s></b></div>
+    <div class="stack-row"><span>Encuentro presencial</span><span class="dots"></span><b><s>79 USD</s></b></div>
+    <div class="stack-row"><span>Comunidad privada de por vida</span><span class="dots"></span><b><s>59 USD</s></b></div>
+    <div class="stack-total"><span>Te llevás en valor</span><span class="dots"></span><b>2.000 USD <small>(con bonos incluidos)</small></b></div>
+  </div>
+  <p class="tbd-note">*Valores de referencia — ajustables con la investigación de mercado de Helenn.</p>
+</div>
+</section>
+<style>
+.stack{background:var(--charcoal-2);border:1px solid var(--line);border-radius:18px;padding:16px 26px;max-width:820px;margin:0 auto}
+.stack-row,.stack-total{display:flex;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid rgba(201,162,74,.12)}
+.stack-row span:first-child,.stack-total span:first-child{font-size:15px;color:var(--white);flex-shrink:0}
+.dots{flex:1;border-bottom:1px dotted rgba(169,166,160,.4);transform:translateY(-4px)}
+.stack-row b{font-family:'Playfair Display';font-size:17px;color:var(--gold-bright);flex-shrink:0}
+.stack-row b s,.bono b s{color:var(--muted);text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.stack-total{border-bottom:none;border-top:2px solid var(--gold);margin-top:6px;padding-top:20px}
+.stack-total span:first-child{font-family:'Playfair Display';font-size:19px;color:var(--white);font-weight:700}
+.stack-total b{font-family:'Playfair Display';font-size:24px;color:var(--gold-bright)}
+.stack-total b small{font-size:13px;color:var(--muted);font-family:'Inter'}
+.tbd-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:16px;font-style:italic}
+@media(max-width:560px){.stack-row span:first-child{font-size:13.5px}.dots{display:none}}
+</style>
+
+<!-- ============ BONOS ============ -->
+<section class="section-tint" id="bonos">
+<div class="wrap">
+  <span class="eyebrow">Bonos exclusivos</span>
+  <h2 class="sec-title">Y además, te llevás estos bonos.</h2>
+  <div class="bonos-grid">
+    <div class="bono"><span>🤖</span><h4>IA de Contenido Entrenada</h4><p>IA personalizada en tu voz. Horas de trabajo en segundos.</p><b><s>147 USD</s></b></div>
+    <div class="bono"><span>📋</span><h4>Plantillas de Contenido Viral</h4><p>Formatos de alto alcance para cualquier nicho.</p><b><s>97 USD</s></b></div>
+    <div class="bono"><span>💬</span><h4>Scripts de Ventas por DM</h4><p>Guiones exactos para vender sin sentirte vendedora.</p><b><s>97 USD</s></b></div>
+    <div class="bono"><span>📝</span><h4>Guía de Eventos de Conversión</h4><p>Sistema para llenar cupos en horas con un evento.</p><b><s>127 USD</s></b></div>
+    <div class="bono"><span>🔗</span><h4>Integraciones con Claude</h4><p>Conectá IA a tu flujo de contenido y ventas.</p><b><s>197 USD</s></b></div>
+    <div class="bono"><span>⚙️</span><h4>Automatizaciones con IA para vender más</h4><p>Flujos que trabajan por vos mientras dormís.</p><b><s>197 USD</s></b></div>
+    <div class="bono"><span>🪝</span><h4>Plantilla de 100 ganchos virales probados</h4><p>Aperturas que frenan el scroll y generan alcance.</p><b><s>97 USD</s></b></div>
+  </div>
+  <p class="tbd-note">*Valores de referencia — ajustables con la investigación de mercado de Helenn.</p>
+</div>
+</section>
+<style>
+.bonos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bono{background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.bono:hover{transform:translateY(-3px);border-color:var(--gold)}
+.bono span{font-size:26px;margin-bottom:10px}
+.bono h4{font-size:15px;color:var(--white);margin-bottom:6px}
+.bono p{font-size:13px;color:var(--muted);flex:1;margin-bottom:12px}
+.bono b{font-family:'Playfair Display';font-size:16px;color:var(--gold-bright)}
+@media(max-width:900px){.bonos-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.bonos-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ INVERSIÓN / PRECIO ============ -->
+<section id="precio">
+<div class="wrap">
+  <span class="eyebrow" style="display:block;text-align:center;margin:0 auto 22px;width:fit-content">Tu inversión</span>
+  <h2 class="sec-title" style="text-align:center">Precio de lanzamiento:<br>solo los primeros 15 cupos.</h2>
+
+  <div class="price-card">
+    <p class="price-old-label">Valor real del programa</p>
+    <p class="price-old-value">$550 USD</p>
+
+    <div class="price-flag">🔥 Ahora · Primeros 15 cupos</div>
+    <p class="price-now-value">$297.000 <small>ARS</small></p>
+
+    <div class="price-arrow">▼ &nbsp; después de los 15 cupos &nbsp; ▼</div>
+    <div class="price-regular">
+      <span>Precio regular · resto de cupos</span>
+      <b>$397.000</b>
+    </div>
+
+    <p class="price-save">Ahorrás $507.000 Pesos hoy</p>
+    <p class="price-sub">ARS · Pago único sin cuotas ocultas</p>
+
+    <a href="https://paypal.me/CeciCerrone" class="btn-gold" style="width:100%;max-width:420px">Sí, quiero entrar por $297.000 ARS →</a>
+    <button class="btn-usd" onclick="location.href='https://paypal.me/CeciCerrone'">Pagar con <b>297 USD</b> · pago internacional</button>
+
+    <div class="guarantee">
+      🛡️ <b>Garantía 7 días sin preguntas.</b> Si en los primeros 7 días no es lo que esperabas, te devolvemos tu inversión completa.
+    </div>
+  </div>
+
+  <div class="price-includes">
+    <span>Incluye:</span>
+    🤖 IA de Contenido Entrenada · 📋 Plantillas Virales · 💬 Scripts de Ventas por DM · 📝 Guía de Eventos · 🔗 Integraciones con Claude · ⚙️ Automatizaciones IA · 🪝 100 Ganchos Virales
+  </div>
+
+  <p class="cta-note" style="text-align:center">Aprovechar el precio de lanzamiento — solo los primeros 15 cupos al precio de $297.000, después sube a $397.000.</p>
+</div>
+</section>
+<style>
+.price-card{max-width:520px;margin:44px auto 0;background:linear-gradient(170deg,var(--charcoal-2),var(--charcoal));border:1px solid var(--gold);border-radius:24px;padding:38px 34px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,162,74,.2)}
+.price-old-label{font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.price-old-value{font-family:'Playfair Display';font-size:26px;color:var(--muted);text-decoration:line-through;margin-bottom:22px}
+.price-flag{display:inline-block;background:linear-gradient(135deg,var(--gold-deep),var(--gold));color:#1a1407;font-weight:800;font-size:13px;padding:7px 18px;border-radius:999px;margin-bottom:12px}
+.price-now-value{font-family:'Playfair Display';font-size:60px;font-weight:900;color:var(--gold-bright);line-height:1}
+.price-now-value small{font-size:22px;color:var(--muted);font-weight:400}
+.price-arrow{font-size:12px;color:var(--muted);letter-spacing:1px;margin:20px 0 12px}
+.price-regular{display:flex;justify-content:space-between;align-items:center;background:var(--charcoal-3);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-bottom:20px}
+.price-regular span{font-size:14px;color:var(--muted)}
+.price-regular b{font-family:'Playfair Display';font-size:22px;color:var(--white)}
+.price-save{font-family:'Playfair Display';font-size:20px;color:#8fd39f;font-weight:700}
+.price-sub{font-size:13px;color:var(--muted);margin-bottom:26px}
+.price-card .btn-gold{margin-bottom:6px}
+.guarantee{margin-top:26px;background:rgba(91,166,107,.08);border:1px solid rgba(91,166,107,.3);border-radius:12px;padding:16px;font-size:13.5px;color:var(--white);line-height:1.5}
+.guarantee b{color:#8fd39f}
+.price-includes{max-width:720px;margin:30px auto 0;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.9}
+.price-includes span{display:block;color:var(--gold-bright);font-weight:700;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+</style>
+
+<!-- ============ FAQ ============ -->
+<section class="section-tint" id="faq">
+<div class="wrap" style="max-width:820px">
+  <span class="eyebrow">Preguntas frecuentes</span>
+  <h2 class="sec-title">Resolvemos tus preguntas.</h2>
+  <div class="faq-list">
+    <details class="faq"><summary>Estoy empezando de cero, ¿igual me sirve?</summary><p>Sí, está diseñado exactamente para eso. El sistema funciona desde 0 seguidores. No necesitás experiencia en marketing ni en redes. Solo necesitás comprometerte a aplicar la estrategia semana a semana.</p></details>
+    <details class="faq"><summary>¿Por qué el precio cambia a partir de los 15 cupos?</summary><p>Solo los primeros 15 cupos entran al precio de lanzamiento de $297.000. Una vez completos, el acceso pasa a $397.000 — sin excepciones.</p></details>
+    <details class="faq"><summary>¿Puedo traer estudiantes a CREA, VIRALIZA y MONETIZA y ganar comisiones?</summary><p>Sí, podés convertirte en afiliado y ganar una excelente comisión por cada estudiante que realice su pago y sumes al programa. Para ello enviá un WhatsApp a este número: +54 9 351 3265643.</p></details>
+    <details class="faq"><summary>¿Cómo son las clases?</summary><p>4 clases en vivo online con interacción directa con Ceci y Helenn, más 1 encuentro presencial intensivo con práctica en vivo y networking real.</p></details>
+    <details class="faq"><summary>¿Hay garantía?</summary><p>Sí. Tenés garantía de 7 días sin preguntas. Si en los primeros 7 días no es lo que esperabas, te devolvemos tu inversión completa.</p></details>
+  </div>
+</div>
+</section>
+<style>
+.faq-list{display:grid;gap:12px}
+.faq{background:var(--charcoal-2);border:1px solid var(--line);border-radius:12px;padding:4px 22px;transition:border-color .2s}
+.faq[open]{border-color:var(--gold)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:16px;color:var(--white);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold-bright);font-size:22px;font-weight:400}
+.faq[open] summary::after{content:"−"}
+.faq p{padding:0 0 20px;font-size:14.5px;color:var(--muted)}
+</style>
+
+<!-- ============ CIERRE FINAL ============ -->
+<section id="cierre">
+<div class="wrap" style="text-align:center;max-width:720px">
+  <span class="eyebrow" style="display:block;width:fit-content;margin:0 auto 22px">Última llamada</span>
+  <h2 class="sec-title">El precio sube en cuanto<br>se llenen los 15 cupos.</h2>
+  <p class="closing-p">Este es tu momento. No hay segunda oportunidad al precio de lanzamiento. Una vez completos los 15 cupos, el acceso pasa a $397.000 y no habrá excepciones.</p>
+  <a href="https://paypal.me/CeciCerrone" class="btn-gold">Entrar ahora por $297.000 ARS →</a>
+  <div><button class="btn-usd" onclick="location.href='https://paypal.me/CeciCerrone'">Pagar con <b>297 USD</b> · pago internacional</button></div>
+  <p class="cta-note">Acceso inmediato · Garantía 7 días · Sin excusas para no empezar</p>
+</div>
+</section>
+<style>
+.closing-p{font-size:16px;color:var(--muted);margin:16px 0 32px}
+</style>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+<div class="wrap">
+  <p class="foot-brand">Ceci Cerrone <span>·</span> Helenn Morales</p>
+  <p class="foot-links">Política de privacidad · Términos y condiciones · Contacto</p>
+  <p class="foot-copy">© 2026 Ceci Cerrone Digital Business Coach · Todos los derechos reservados</p>
+</div>
+</footer>
+<style>
+footer{padding:48px 0;border-top:1px solid var(--line);text-align:center;background:var(--charcoal)}
+.foot-brand{font-family:'Playfair Display';font-size:22px;color:var(--gold-bright);font-weight:700}
+.foot-brand span{color:var(--muted)}
+.foot-links{font-size:13px;color:var(--muted);margin:12px 0}
+.foot-copy{font-size:12px;color:var(--muted)}
+</style>
+
+<script>
+// Countdown regresivo (reinicia desde 2h51m45s por sesión)
+(function(){
+  var total = 2*3600 + 51*60 + 45;
+  var h=document.getElementById('cd-h'), m=document.getElementById('cd-m'), s=document.getElementById('cd-s');
+  function tick(){
+    if(total<=0){total=0;return;}
+    total--;
+    var hh=Math.floor(total/3600), mm=Math.floor((total%3600)/60), ss=total%60;
+    h.textContent=String(hh).padStart(2,'0');
+    m.textContent=String(mm).padStart(2,'0');
+    s.textContent=String(ss).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
