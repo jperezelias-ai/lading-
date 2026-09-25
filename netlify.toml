@@ -1,0 +1,16 @@
+# Netlify: publica la landing en la raíz del sitio
+[build]
+  publish = "."
+
+# La home muestra la landing
+[[redirects]]
+  from = "/"
+  to = "/crea-viraliza-monetiza-argentina_3.html"
+  status = 200
+
+# El código del backend no se publica
+[[redirects]]
+  from = "/backend/*"
+  to = "/404"
+  status = 404
+  force = true
